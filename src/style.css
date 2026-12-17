@@ -1,0 +1,405 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #f8fafc;
+  /* 深藍色夜空漸層 + 純 CSS 星空點綴 */
+  background-color: #070d1f;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 28% 72%, rgba(186, 230, 253, 0.8), transparent),
+    radial-gradient(2px 2px at 45% 32%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 68% 15%, rgba(253, 224, 71, 0.75), transparent),
+    radial-gradient(2px 2px at 82% 58%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 90% 25%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(circle at 50% 0%, #172554 0%, #0b1430 45%, #050a18 100%);
+  background-size: 320px 320px, 280px 280px, 360px 360px, 400px 400px, 340px 340px, 260px 260px, 100% 100%;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, select, input {
+  font: inherit;
+}
+
+button {
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 導覽列（深藍半透明毛玻璃） */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 18, 42, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* LOGO + 寶貝球圖示 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pokeball-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #0f172a;
+  background: linear-gradient(
+    to bottom,
+    #ef4444 0%,
+    #ef4444 46%,
+    #0f172a 46%,
+    #0f172a 54%,
+    #f8fafc 54%,
+    #f8fafc 100%
+  );
+  position: relative;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.pokeball-logo::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #f8fafc;
+  border: 2.5px solid #0f172a;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.title-main {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #facc15;
+  text-shadow: 0 2px 0 #1d4ed8, 0 0 12px rgba(250, 204, 21, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.title-sub {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #38bdf8;
+  border: 1.5px solid #38bdf8;
+  border-radius: 99px;
+  padding: 1px 7px;
+}
+
+/* 右側膠囊導覽列表 */
+.nav-pills {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.pill:hover {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.pill.router-link-active {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: #7dd3fc;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* 主內容與工具列 */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26px 20px 60px;
+}
+
+.toolbar, .detail-nav, .pager, .card-top, .tags {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar, .detail-nav {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.search-box {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  outline: none;
+}
+
+select {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+/* 卡片網格 + 玻璃擬態 + 淡寶貝球浮水印 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 14px solid rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.card-top {
+  justify-content: space-between;
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  align-self: center;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s;
+}
+
+.card img:hover {
+  transform: scale(1.08);
+}
+
+.card h3 {
+  margin: 0;
+  cursor: pointer;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+.muted {
+  color: #93c5fd;
+  font-size: 0.88rem;
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.cap {
+  text-transform: capitalize;
+}
+
+.tags {
+  justify-content: center;
+}
+
+.tag {
+  font-size: 0.75rem;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+  padding: 2px 10px;
+  border-radius: 99px;
+  text-transform: capitalize;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #1d4ed8);
+  border: none;
+  color: #fff;
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: #dc2626;
+  border-color: #ef4444;
+}
+
+.fav-btn {
+  border-radius: 999px;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+
+.fav-btn.active {
+  background: #facc15;
+  color: #0f172a;
+  border-color: #facc15;
+  font-weight: 700;
+}
+
+/* 詳情頁與狀態提示 */
+.detail-card {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+  align-items: center;
+}
+
+.detail-card img {
+  width: 100%;
+  max-width: 240px;
+  justify-self: center;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+}
+
+.state-box {
+  text-align: center;
+  padding: 48px 16px;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 16px;
+  border: 1px dashed rgba(148, 163, 184, 0.4);
+}
+
+.state-box.error {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+/* 彈窗 */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.modal-box {
+  background: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 16px;
+  padding: 22px;
+  width: 90%;
+  max-width: 380px;
+}
+
+.modal-body {
+  margin: 12px 0 18px;
+  color: #cbd5e1;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
