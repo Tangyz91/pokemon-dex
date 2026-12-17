@@ -7,11 +7,10 @@ const fav = useFavoriteStore()
   <header class="navbar">
     <div class="nav-inner">
       <router-link to="/" class="brand">
-        <!-- 純 CSS 畫的寶貝球 LOGO，不用另外載圖 -->
+        <!-- 純CSS的寶貝球LOGO -->
         <span class="pokeball-logo" aria-hidden="true"></span>
         <div class="brand-text">
-          <span class="title-main">PokéDex</span>
-          <span class="title-sub">GO</span>
+          <span class="title-main">PokéDex</span>         
         </div>
       </router-link>
 
